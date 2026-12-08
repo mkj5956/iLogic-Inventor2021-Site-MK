@@ -1,0 +1,14 @@
+' SPDX-License-Identifier: 0BSD
+' 활성 시트의 수동 값 치수를 집계합니다. 첨부가 끊긴 치수는 건너뜁니다.
+Sub Main()
+    Dim drawing As Inventor.DrawingDocument = TryCast(ThisDoc.Document, Inventor.DrawingDocument)
+    If drawing Is Nothing Then
+        Logger.Info("도면을 열어주세요.")
+        Return
+    End If
+    Dim count As Integer = 0
+    For Each dimension As Inventor.GeneralDimension In drawing.ActiveSheet.DrawingDimensions.GeneralDimensions
+        If dimension.Attached AndAlso dimension.ModelValueOverridden Then count += 1
+    Next
+    Logger.Info("수동 값 덮어쓰기 치수(활성 시트): " & count)
+End Sub

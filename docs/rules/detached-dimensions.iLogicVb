@@ -1,0 +1,14 @@
+' SPDX-License-Identifier: 0BSD
+' 활성 시트의 참조가 끊긴 일반 치수를 집계합니다.
+Sub Main()
+    Dim drawing As Inventor.DrawingDocument = TryCast(ThisDoc.Document, Inventor.DrawingDocument)
+    If drawing Is Nothing Then
+        Logger.Info("도면을 열어주세요.")
+        Return
+    End If
+    Dim count As Integer = 0
+    For Each dimension As Inventor.GeneralDimension In drawing.ActiveSheet.DrawingDimensions.GeneralDimensions
+        If Not dimension.Attached Then count += 1
+    Next
+    Logger.Info("참조가 끊긴 일반 치수(활성 시트): " & count)
+End Sub

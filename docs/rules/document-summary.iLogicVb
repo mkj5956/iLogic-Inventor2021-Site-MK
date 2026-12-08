@@ -1,0 +1,7 @@
+' SPDX-License-Identifier: 0BSD
+' 현재 문서 정보를 iLogic 로그에 표시합니다.
+Sub Main()
+    Dim doc As Inventor.Document = ThisDoc.Document
+    Logger.Info("문서: " & doc.DisplayName & " / 형식: " & doc.DocumentType.ToString() &
+        " / 저장 대기: " & doc.Dirty.ToString())
+End Sub

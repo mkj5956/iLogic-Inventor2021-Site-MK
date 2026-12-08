@@ -1,0 +1,12 @@
+' SPDX-License-Identifier: 0BSD
+' 활성 시트에 배치된 뷰의 현재 축척을 조회합니다.
+Sub Main()
+    Dim drawing As Inventor.DrawingDocument = TryCast(ThisDoc.Document, Inventor.DrawingDocument)
+    If drawing Is Nothing Then
+        Logger.Info("도면을 열어주세요.")
+        Return
+    End If
+    For Each view As Inventor.DrawingView In drawing.ActiveSheet.DrawingViews
+        Logger.Info(view.Name & " / 축척: " & view.Scale.ToString("0.####"))
+    Next
+End Sub

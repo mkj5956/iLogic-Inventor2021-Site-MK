@@ -1,0 +1,13 @@
+' SPDX-License-Identifier: 0BSD
+' 모든 시트의 이름, 뷰 개수, 치수 개수를 iLogic 로그에 표시합니다.
+Sub Main()
+    Dim drawing As Inventor.DrawingDocument = TryCast(ThisDoc.Document, Inventor.DrawingDocument)
+    If drawing Is Nothing Then
+        Logger.Info("도면(IDW 또는 Inventor DWG)을 열어주세요.")
+        Return
+    End If
+    For Each sheet As Inventor.Sheet In drawing.Sheets
+        Logger.Info(sheet.Name & " / 뷰: " & sheet.DrawingViews.Count &
+            " / 치수: " & sheet.DrawingDimensions.Count)
+    Next
+End Sub

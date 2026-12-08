@@ -1,0 +1,15 @@
+' SPDX-License-Identifier: 0BSD
+' 조립품의 최상위 구성요소 수와 억제 수를 집계합니다.
+Sub Main()
+    Dim assembly As Inventor.AssemblyDocument = TryCast(ThisDoc.Document, Inventor.AssemblyDocument)
+    If assembly Is Nothing Then
+        Logger.Info("조립품(IAM)을 열어주세요.")
+        Return
+    End If
+    Dim occurrences As Inventor.ComponentOccurrences = assembly.ComponentDefinition.Occurrences
+    Dim suppressed As Integer = 0
+    For Each occurrence As Inventor.ComponentOccurrence In occurrences
+        If occurrence.Suppressed Then suppressed += 1
+    Next
+    Logger.Info("최상위 구성요소: " & occurrences.Count & " / 억제: " & suppressed)
+End Sub

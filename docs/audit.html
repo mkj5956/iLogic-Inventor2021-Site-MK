@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>소스 검토 기록 · MK iLogic Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./">MK iLogic Library</a></div></header>
+  <main class="wrap page">
+    <h1>소스 검토 기록</h1>
+    <p>2026-12-08 · 공개 GitHub 저장소 10개 · 후보 파일 721개 · 정규화 후 동일 사본 42개</p>
+    <p>기본 브랜치의 추적 파일에서 VB, iLogicVb, IVB, TXT, BAS, CLS 확장자를 집계했습니다. 예제, 참조 목록 및 프로젝트 보조 코드도 포함됩니다. 중복은 BOM·개행·앞뒤 공백을 정리한 내용의 SHA-256으로 계산합니다.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="저장소별 소스 집계">
+    <table>
+      <thead><tr><th scope="col">저장소와 커밋</th><th scope="col">브랜치</th><th scope="col">라이선스</th><th scope="col">후보</th><th scope="col">중복</th><th scope="col">파일 변경</th><th scope="col">호출·전송</th><th scope="col">외부 코드·COM</th><th scope="col">Model State</th></tr></thead>
+      <tbody>
+<tr><th scope="row"><a href="https://github.com/AlexFielder/iLogic/tree/761f3b475af18ffec3687d5d420563c70bfd6428">AlexFielder/iLogic</a></th><td>master</td><td>Unlicense</td><td>270</td><td>0</td><td>34</td><td>1</td><td>47</td><td>2</td></tr>
+<tr><th scope="row"><a href="https://github.com/Codered741/iLogic/tree/ff46fcf56b88b60d254c5830648d2c646036922f">Codered741/iLogic</a></th><td>master</td><td>표시 없음</td><td>111</td><td>0</td><td>30</td><td>13</td><td>96</td><td>1</td></tr>
+<tr><th scope="row"><a href="https://github.com/dennisVercauteren/Inventor-iLogic-Snippets/tree/3253af7a81bc4b116654b354e2c4ebfa232e0a91">dennisVercauteren/Inventor-iLogic-Snippets</a></th><td>main</td><td>MIT</td><td>83</td><td>4</td><td>17</td><td>6</td><td>12</td><td>0</td></tr>
+<tr><th scope="row"><a href="https://github.com/hjalte79/InventorAutomationWiki/tree/c16de786070ffffead2398d79f78bff601f1e3ab">hjalte79/InventorAutomationWiki</a></th><td>master</td><td>표시 없음</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="https://github.com/InventorCode/iLogicRules/tree/d56fdf253c685e109959f2d0c114d785ad3862ae">InventorCode/iLogicRules</a></th><td>master</td><td>MIT</td><td>83</td><td>0</td><td>5</td><td>8</td><td>12</td><td>0</td></tr>
+<tr><th scope="row"><a href="https://github.com/koechlm/iLogic-Vault/tree/895d9a4e5098064a61ea06f7e9d24a2b6fb7f46c">koechlm/iLogic-Vault</a></th><td>2023.3</td><td>MIT</td><td>91</td><td>35</td><td>11</td><td>0</td><td>63</td><td>1</td></tr>
+<tr><th scope="row"><a href="https://github.com/mattjlt/Inventor-Code-Library/tree/560ae7a4cdcb955dc1f0dc62dce62e7184b08d1c">mattjlt/Inventor-Code-Library</a></th><td>master</td><td>표시 없음</td><td>22</td><td>0</td><td>1</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><th scope="row"><a href="https://github.com/Pineapple-RX93/IV-iLogic-Collection/tree/dd4796e3e600a35e729b8c32393eca1665def4f8">Pineapple-RX93/IV-iLogic-Collection</a></th><td>main</td><td>MIT</td><td>6</td><td>0</td><td>3</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><th scope="row"><a href="https://github.com/TomMatthewman/Inventor-iLogic-Code/tree/1ae0e13375295895b5d1a13b555942f0dfe645b2">TomMatthewman/Inventor-iLogic-Code</a></th><td>main</td><td>표시 없음</td><td>24</td><td>2</td><td>8</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="https://github.com/Yacoben/InventorScripts/tree/bb46569e134b0060d23f04c091b16fbc199bd6b7">Yacoben/InventorScripts</a></th><td>main</td><td>표시 없음</td><td>31</td><td>1</td><td>20</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <section class="information">
+      <h2>검토 기준</h2>
+      <ul>
+        <li>표의 신호는 소스 텍스트에서 발견된 API·명령의 파일 개수입니다. 주석 예시도 집계되며, 우회된 호출이나 함수 내부 부작용은 검출 범위 밖입니다. 파일 단위 결과는 분야별 카드에서 검토한 대표 코드와 구분됩니다.</li>
+        <li>카드는 기능을 기준으로 묶었습니다. 같은 기능의 변형은 한 카드의 출처에서 비교할 수 있습니다.</li>
+        <li>저장소 라이선스와 개별 파일의 작성자·출처를 확인했습니다. 재배포 권리가 불명확하거나 외부 예제 혼입이 보이는 파일은 원문 링크로 제공합니다. 사이트의 외부 규칙은 파일별 라이선스를 따릅니다.</li>
+        <li>Clint Brown 모음의 링크 25개가 모두 응답했고, 21개 글에서 코드 블록을 발견했습니다. 그중 클라우드 사례는 데스크톱 iLogic 외부 규칙과 분류가 다릅니다. 파일별 배포 권한이 확인된 경우만 다운로드를 제공합니다.</li>
+        <li>전문 사이트와 검색 채널은 원문 및 추가 탐색 자료로 연결합니다. X 게시물 본문은 확인 범위에서 제외했습니다.</li>
+        <li>Inventor 2021 정적 검토에는 공식 API 문서와 로컬 2021 인터롭·iLogic 인터페이스 XML을 사용했습니다. Model State의 도입 버전은 Autodesk API 문서에서 확인했습니다.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

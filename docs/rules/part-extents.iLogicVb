@@ -1,0 +1,17 @@
+' SPDX-License-Identifier: 0BSD
+' 파트 좌표계에 정렬된 RangeBox의 크기를 mm로 표시합니다.
+Sub Main()
+    Dim part As Inventor.PartDocument = TryCast(ThisDoc.Document, Inventor.PartDocument)
+    If part Is Nothing OrElse part.ComponentDefinition.SurfaceBodies.Count = 0 Then
+        Logger.Info("형상이 들어 있는 부품(IPT)을 열어주세요.")
+        Return
+    End If
+    Dim bounds As Inventor.Box = part.ComponentDefinition.RangeBox
+    Dim low As Inventor.Point = bounds.MinPoint
+    Dim high As Inventor.Point = bounds.MaxPoint
+    Dim units As Inventor.UnitsOfMeasure = part.UnitsOfMeasure
+    Dim x As Double = units.ConvertUnits(high.X - low.X, "cm", "mm")
+    Dim y As Double = units.ConvertUnits(high.Y - low.Y, "cm", "mm")
+    Dim z As Double = units.ConvertUnits(high.Z - low.Z, "cm", "mm")
+    Logger.Info(String.Format("좌표축 기준 외형(mm): {0:0.###} × {1:0.###} × {2:0.###}", x, y, z))
+End Sub
